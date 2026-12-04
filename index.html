@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sacred Flame: Your Catholic Guide</title>
+<style>
+  body{margin:0;font-family:Georgia,serif;background:#fff8ec;color:#3a2a1a}
+  header{background:#7a1f1f;color:#ffe9b0;text-align:center;padding:2rem 1rem}
+  header h1{margin:0;font-size:2.2rem}
+  nav{display:flex;justify-content:center;gap:1rem;background:#5c1515;padding:.6rem}
+  nav a{color:#ffe9b0;text-decoration:none}
+  section{max-width:700px;margin:1.5rem auto;padding:0 1rem}
+  .card{background:#fff;border:1px solid #e6cf9a;border-radius:10px;padding:1rem;margin:.8rem 0}
+  button,.support{background:#c9952b;color:#fff;border:none;padding:.7rem 1.2rem;border-radius:8px;text-decoration:none;display:inline-block;cursor:pointer}
+  footer{text-align:center;padding:2rem}
+</style>
+</head>
+<body>
+<header><h1>🔥 Sacred Flame</h1><p>Your Catholic Guide</p></header>
+<nav><a href="#today">Today</a><a href="#novenas">Novenas</a><a href="#guilds">Guilds</a></nav>
+
+<section id="today">
+  <h2>Welcome</h2>
+  <p>A novena is nine days of prayer. Pray a little each day, and let the flame grow.</p>
+  <div class="card"><h3>Today's Novena</h3><p id="todayNovena"></p></div>
+</section>
+
+<section id="novenas">
+  <h2>Novena Library</h2>
+  <div id="novenaList"></div>
+</section>
+
+<section id="guilds">
+  <h2>Guilds</h2>
+  <div id="guildList"></div>
+</section>
+
+<footer>
+  <p>Sacred Flame is free for everyone.</p>
+  <a class="support" href="https://www.buymeacoffee.com/" target="_blank">☕ Support this ministry</a>
+</footer>
+
+<script>
+const novenas=[
+ {name:"Sacred Heart of Jesus",about:"A novena of trust in the love of Christ."},
+ {name:"Divine Mercy",about:"Nine days of prayer for mercy."},
+ {name:"Our Lady of Perpetual Help",about:"Prayed for help in every need."},
+ {name:"St. Jude",about:"Patron of hard and desperate situations."}
+];
+const guilds=[
+ {name:"Sacred Heart of Jesus Guild",about:"Devotion to the Sacred Heart; First Friday devotions."},
+ {name:"St. Agnes Guild",about:"Guild under the patronage of St. Agnes."},
+ {name:"St. Aloysius Guild",about:"Guild under the patronage of St. Aloysius."}
+];
+const day=Math.floor(Date.now()/86400000);
+const n=novenas[day%novenas.length];
+document.getElementById("todayNovena").textContent=n.name+" - "+n.about;
+function render(id,items){
+  document.getElementById(id).innerHTML=items.map(i=>
+   `<div class="card"><h3>${i.name}</h3><p>${i.about}</p></div>`).join("");
+}
+render("novenaList",novenas);
+render("guildList",guilds);
+</script>
+</body>
+</html>
